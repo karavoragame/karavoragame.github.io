@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KARAVORA</title>
+<link rel="canonical" href="https://karavoragame.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KARAVORA">
+<meta property="og:description" content="A dark roguelike card game about sacrifice, dice and bad odds. In development for Windows.">
+<meta property="og:url" content="https://karavoragame.github.io/">
+<meta property="og:image" content="https://karavoragame.github.io/a/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@karavoragame">
+<meta name="description" content="A dark roguelike card game about sacrifice, dice and bad odds. In development for Windows.">
+<meta name="theme-color" content="#08070a">
+<link rel="icon" href="a/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a href="#top" class="mark">KARAVORA</a>
+  <a href="#rivals">Rivals</a>
+  <a href="#cards">Cards</a>
+  <a href="#die">Fate die</a>
+  <a href="#follow">Follow</a>
+  <button id="sound" type="button" aria-pressed="false">Music off</button>
+</nav>
+<main>
+
+<section id="top" class="pin" style="--len:260">
+  <div class="stage">
+    <canvas id="sea" role="img" aria-label="The KARAVORA title screen: a ship on a black sea under the moon, tentacles rising, and a red eye beneath the water that follows you."></canvas>
+    <h1>KARAVORA</h1>
+    <p class="under">A dark roguelike card game about sacrifice, dice and bad odds.</p>
+  </div>
+</section>
+
+<section id="table" class="pin" style="--len:240">
+  <div class="stage">
+    <h2>Sit down. Your rival is already at the table.</h2>
+    <video id="battle" src="a/battle.mp4" muted loop playsinline preload="metadata" aria-label="A fight in KARAVORA: cards attack across the table while a butcher looks on."></video>
+  </div>
+</section>
+
+<section id="tokens" class="pin" style="--len:380">
+  <div class="stage">
+    <div class="says">
+      <h2>No health bars. Ten tokens.</h2>
+      <h2>Leave a lane empty and your rival takes them.</h2>
+      <h2>Hold all ten and you win.</h2>
+    </div>
+    <canvas id="chips" role="img" aria-label="Ten tokens leave the bowl, some go to your rival, and in the end all ten are yours."></canvas>
+  </div>
+</section>
+
+<section id="rivals" class="pin" style="--len:620">
+  <div class="stage">
+    <canvas id="lamp" role="img" aria-label="Six rivals sit across the table in the dark, one after another. Your lantern lights them."></canvas>
+    <img id="lantern" src="a/lantern.png" alt="" width="15" height="19">
+    <div class="low">
+      <h2>See who you are playing against.</h2>
+      <p>Move the lantern. Keep scrolling and the next one sits down.</p>
+    </div>
+  </div>
+</section>
+
+<section id="glass">
+  <button id="turn" type="button" aria-label="Turn the hourglass over"><canvas id="sand" width="60" height="100"></canvas></button>
+  <div>
+    <h2>Sixty seconds a turn.</h2>
+    <p>When the sand runs out, so does your turn. This one runs in real time. Tap the glass to turn it over.</p>
+    <p class="count"><span id="secs">60</span> seconds left</p>
+  </div>
+</section>
+
+<section id="cards">
+  <header>
+    <h2>Everything on the table has a price.</h2>
+    <p>Cards cost coins, and coins are scarce. End a turn without drawing to earn one, or sacrifice a card you already played to pay for the next.</p>
+  </header>
+  <div id="hand" tabindex="0" aria-label="Cards"></div>
+  <div class="told">
+    <div aria-live="polite"><h3 id="cname"></h3><p id="ctext"></p></div>
+    <div class="step"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div>
+  </div>
+</section>
+
+<section id="city" class="pin" style="--len:420">
+  <div class="stage">
+    <canvas id="walk" width="640" height="360" role="img" aria-label="Walking through the rain of a gothic harbor city at night."></canvas>
+    <div class="low">
+      <h2>One harbor city. Five chapters. A boss at the end of each.</h2>
+    </div>
+  </div>
+</section>
+
+<section id="die">
+  <div>
+    <h2>One roll for your life.</h2>
+    <p>Lose a fight and you may roll a d20. Ten or higher and you walk on. It will not save you from a boss.</p>
+    <button id="roll" type="button">Roll the die</button>
+  </div>
+  <div class="well">
+    <canvas id="d20" width="160" height="110" role="img" aria-label="A twenty sided die"></canvas>
+    <p id="fate" aria-live="polite">Go on.</p>
+  </div>
+</section>
+
+<footer id="follow">
+  <img src="a/icon.png" alt="" width="128" height="128">
+  <div>
+    <h2>In development for Windows.</h2>
+    <p>New clips from the game go up on every one of these. Follow @karavoragame.</p>
+    <p class="links"><a class="go" href="https://www.instagram.com/karavoragame/">Instagram</a> <a class="go" href="https://x.com/karavoragame">X</a> <a class="go" href="https://www.tiktok.com/@karavoragame">TikTok</a> <a class="go" href="https://www.youtube.com/@karavoragame">YouTube</a></p>
+  </div>
+  <p class="fine">Game design by Ali Harman. Art, music and code were made with the help of AI tools. Made in Godot. Lettering: Fusion Pixel Font by TakWolf, <a href="a/font-license.txt">SIL Open Font License</a>.</p>
+</footer>
+
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
