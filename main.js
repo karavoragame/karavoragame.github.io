@@ -248,7 +248,7 @@ void main(){
 async function rivals() {
   const host = $('rivals'), cv = $('lamp'), img = $('lantern'), gl = cv.getContext('webgl2', { antialias: false, alpha: false });
   if (!gl) { img.hidden = true; return; }
-  const pics = await Promise.all(['rivals', 'rivals_n', 'harbor', 'table'].map(n => load(`a/${n}.png`)));
+  const pics = await Promise.all(['rivals', 'rivals_n', 'harbor', 'table'].map(n => load(`a/${n}.png?2`)));
   const u = program(gl, '#version 300 es\nvoid main(){vec2 v=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(v,0.,1.);}', LAMP);
   pics.forEach((p, i) => { texture(gl, i, p); gl.uniform1i(u(['body', 'bump', 'back', 'felt'][i]), i); });
   let W = 0, H = 0, x = 0.62, y = 0.4;
