@@ -99,3 +99,12 @@ footer .fine{grid-column:1/-1;color:var(--dun);max-width:none;margin-top:40px}
   #tokens .stage>canvas{position:relative;height:60vh}
   *{transition:none!important}
 }
+
+#mail{display:grid;gap:12px;width:100%}
+#mail[hidden]{display:none}
+#mail label{font-size:30px;line-height:1.2;color:var(--pale);max-width:22em}
+#mail span{display:flex;flex-wrap:wrap;gap:12px}
+#mail input{font:inherit;color:var(--pale);background:var(--soot);border:2px solid var(--iron);padding:6px 14px;min-height:46px;flex:1 1 260px;max-width:420px;border-radius:0}
+#mail input::placeholder{color:var(--dun)}
+#mail input:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
+#mail p{color:var(--dun)}

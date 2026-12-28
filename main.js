@@ -443,3 +443,26 @@ async function die() {
 }
 
 for (const f of [sea, chips, rivals, city, die]) f().catch(e => console.error(f.name, e));
+
+// E-posta kaydı: Kit formunun numarası yazılınca görünür.
+const KIT_FORM = '';
+const mail = document.getElementById('mail');
+if (KIT_FORM) {
+  const says = document.getElementById('mailsays');
+  mail.action = `https://app.kit.com/forms/${KIT_FORM}/subscriptions`;
+  mail.hidden = false;
+  mail.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    says.textContent = 'Sending.';
+    try {
+      const r = await fetch(mail.action, { method: 'POST', body: new FormData(mail), headers: { Accept: 'application/json' } });
+      const d = await r.json();
+      if (!r.ok || d.status === 'failed') throw new Error('kit');
+      says.textContent = 'Check your inbox and confirm. Then you are on the list.';
+      mail.reset();
+    } catch {
+      says.textContent = 'Finish signing up in the tab that opened.';
+      mail.submit();
+    }
+  });
+}
