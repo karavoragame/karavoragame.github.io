@@ -173,8 +173,9 @@ async function chips() {
   // [token, from, slot, to, slot, moment]
   const moves = [];
   for (let i = 0; i < 4; i++) moves.push([9 - i, 'bowl', 9 - i, 'rival', i, 0.34 + i * 0.05]);
-  for (let i = 0; i < 6; i++) moves.push([5 - i, 'bowl', 5 - i, 'you', i, 0.64 + i * 0.03]);
-  for (let i = 0; i < 4; i++) moves.push([6 + i, 'rival', 3 - i, 'you', 6 + i, 0.80 + i * 0.03]);
+  // as in the game: the rival's tokens go back to the bowl first, then you take from the bowl
+  for (let i = 0; i < 4; i++) moves.push([6 + i, 'rival', 3 - i, 'bowl', 6 + i, 0.64 + i * 0.02]);
+  for (let i = 0; i < 10; i++) moves.push([9 - i, 'bowl', 9 - i, 'you', i, 0.79 + i * 0.012]);
   scene(host, () => {
     const s = Math.max(2, Math.round(Math.min(innerWidth / 300, innerHeight / 230) * devicePixelRatio) / devicePixelRatio);
     const box = cv.getBoundingClientRect(), w = Math.ceil(box.width / s), h = Math.ceil(box.height / s);
