@@ -445,7 +445,7 @@ async function die() {
 for (const f of [sea, chips, rivals, city, die]) f().catch(e => console.error(f.name, e));
 
 // E-posta kaydı: Kit formunun numarası yazılınca görünür.
-const KIT_FORM = '';
+const KIT_FORM = '10394225';
 const mail = document.getElementById('mail');
 if (KIT_FORM) {
   const says = document.getElementById('mailsays');
