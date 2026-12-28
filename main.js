@@ -458,6 +458,11 @@ if (KIT_FORM) {
       const r = await fetch(mail.action, { method: 'POST', body: new FormData(mail), headers: { Accept: 'application/json' } });
       const d = await r.json();
       if (!r.ok || d.status === 'failed') throw new Error('kit');
+      if (d.status === 'quarantined' && d.url) {      // Kit bazen insan denetimi ister
+        says.innerHTML = '<a target="_blank" rel="noopener">One more step: prove you are human.</a>';
+        says.firstChild.href = d.url;
+        return;
+      }
       says.textContent = 'Check your inbox and confirm. Then you are on the list.';
       mail.reset();
     } catch {
