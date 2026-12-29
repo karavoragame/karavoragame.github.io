@@ -472,3 +472,32 @@ if (KIT_FORM) {
     }
   });
 }
+
+// "Count me in!" sayacı: adres yazılınca görünür. Sayı 1.000 olana kadar sunucu vermez.
+const COUNT_URL = '';
+if (COUNT_URL) {
+  const box = document.getElementById('count'), btn = document.getElementById('countme'), says = document.getElementById('countsays');
+  const done = () => { try { return localStorage.getItem('counted') === '1'; } catch { return false; } };
+  const show = (n, me) => {
+    btn.hidden = me;
+    says.textContent = me
+      ? (n > 1 ? `You and ${(n - 1).toLocaleString('en-US')} others are waiting for KARAVORA.` : 'You are counted. See you at the table.')
+      : (n ? `${n.toLocaleString('en-US')} people are waiting for KARAVORA.` : 'Waiting to play it?');
+  };
+  box.hidden = false;
+  show(null, done());
+  fetch(COUNT_URL + '/n').then((r) => r.json()).then((d) => show(d.n, done())).catch(() => {});
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    try {
+      const r = await fetch(COUNT_URL + '/say', { method: 'POST' });
+      if (!r.ok) throw new Error('count');
+      const d = await r.json();
+      try { localStorage.setItem('counted', '1'); } catch {}
+      show(d.n, true);
+    } catch {
+      says.textContent = 'That did not go through. Try again in a moment.';
+    }
+    btn.disabled = false;
+  });
+}
