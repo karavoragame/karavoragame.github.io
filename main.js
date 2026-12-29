@@ -473,31 +473,67 @@ if (KIT_FORM) {
   });
 }
 
-// "Count me in!" sayacı: adres yazılınca görünür. Sayı 1.000 olana kadar sunucu vermez.
-const COUNT_URL = '';
-if (COUNT_URL) {
-  const box = document.getElementById('count'), btn = document.getElementById('countme'), says = document.getElementById('countsays');
-  const done = () => { try { return localStorage.getItem('counted') === '1'; } catch { return false; } };
-  const show = (n, me) => {
-    btn.hidden = me;
-    says.textContent = me
-      ? (n > 1 ? `You and ${(n - 1).toLocaleString('en-US')} others are waiting for KARAVORA.` : 'You are counted. See you at the table.')
-      : (n ? `${n.toLocaleString('en-US')} people are waiting for KARAVORA.` : 'Waiting to play it?');
-  };
-  box.hidden = false;
-  show(null, done());
-  fetch(COUNT_URL + '/n').then((r) => r.json()).then((d) => show(d.n, done())).catch(() => {});
-  btn.addEventListener('click', async () => {
-    btn.disabled = true;
+// ------------------------------------------------------------------ count me in: the lantern on the pier
+// The server gives no number until 1,000 people are counted.
+const COUNTER = 'https://count.karavoragame.workers.dev';
+const PIER = `#version 300 es
+precision highp float;
+uniform sampler2D back; uniform vec2 size; uniform float off, lit, t; out vec4 o;
+float bayer(vec2 p){ivec2 i=ivec2(p)&3;int m[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5);return (float(m[i.y*4+i.x])+.5)/16.;}
+void main(){
+  vec2 p=vec2(floor(gl_FragCoord.x)+off,floor(size.y-gl_FragCoord.y));
+  vec3 a=texelFetch(back,ivec2(p),0).rgb;
+  float window=step(a.b,a.r*.5)*step(.42,a.r)*step(p.y,132.);
+  vec2 d=p-vec2(64.,71.);
+  float deck=step(150.,p.y);
+  if(deck>.5) d=vec2(d.x*.62,(p.y-150.)*.9+34.);
+  float reach=mix(0.,310.,lit), r=length(d);
+  float fall=clamp(1.-r/max(reach,1.),0.,1.); fall=pow(fall,1.35);
+  fall=floor(fall*7.+bayer(p))/7.;
+  vec3 c=a*vec3(.40,.43,.56);
+  c+=a*vec3(2.5,1.45,.72)*fall*lit*(deck>.5?1.25:.6);
+  c=mix(c,a*vec3(1.25,.95,.7),window*lit);
+  vec2 g=p-vec2(64.,71.);
+  if(abs(g.x)<6.&&abs(g.y)<9.&&a.r>.35){
+    float core=1.-length(g*vec2(.16,.1));
+    c=mix(vec3(.10,.10,.13)*(a.r*1.6),mix(vec3(.93,.45,.14),vec3(1.,.93,.66),step(.35,core+.08*sin(t*9.))),step(.04,lit));
+  }
+  o=vec4(c,1.);
+}`;
+async function pier() {
+  const host = $('wait'), cv = $('pier'), btn = $('count'), says = $('waitsays'), head = $('waithead');
+  host.hidden = false; document.querySelectorAll('.waitlink').forEach(a => { a.hidden = false; });
+  const keep = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  let on = keep.get('counted') === '1', near = 0, lit = on ? 1 : 0;
+  const crowd = n => { if (!n) return; const b = document.createElement('b'); b.textContent = n.toLocaleString('en'); head.replaceChildren(b, ' people are waiting for KARAVORA.'); };
+  const done = () => { on = true; keep.set('counted', '1'); btn.hidden = true; says.textContent = 'You are counted. Your lantern is lit.'; };
+  if (on) done();
+  fetch(COUNTER + '/n').then(r => r.json()).then(d => crowd(d.n)).catch(() => {});
+
+  btn.onpointerenter = btn.onfocus = () => { near = 0.16; };
+  btn.onpointerleave = btn.onblur = () => { near = 0; };
+  btn.onclick = async () => {
+    btn.disabled = true; says.textContent = 'Striking a match.';
     try {
-      const r = await fetch(COUNT_URL + '/say', { method: 'POST' });
-      if (!r.ok) throw new Error('count');
-      const d = await r.json();
-      try { localStorage.setItem('counted', '1'); } catch {}
-      show(d.n, true);
-    } catch {
-      says.textContent = 'That did not go through. Try again in a moment.';
-    }
+      const r = await fetch(COUNTER + '/say', { method: 'POST' });
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json(); done(); crowd(d.n);
+    } catch { says.textContent = 'The match went out. Try again.'; }
     btn.disabled = false;
+  };
+
+  const gl = cv.getContext('webgl2', { antialias: false, alpha: false });
+  if (!gl) return;
+  const u = program(gl, '#version 300 es\nvoid main(){vec2 v=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(v,0.,1.);}', PIER);
+  texture(gl, 0, await load('a/harbor.png?2'));
+  scene(host, (now, dt) => {
+    const r = cv.getBoundingClientRect(), a = r.width / r.height, w = Math.min(640, Math.round(360 * a)), h = Math.min(360, Math.round(640 / a));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    gl.viewport(0, 0, w, h);
+    const goal = on ? 1 : near; lit = still ? goal : lit + (goal - lit) * (1 - Math.exp(-dt * (on ? 1.8 : 7)));
+    gl.uniform2f(u('size'), w, h); gl.uniform1f(u('off'), 0);
+    gl.uniform1f(u('lit'), lit * (still ? 1 : 0.97 + 0.03 * Math.sin(now * 11) * Math.sin(now * 7.3))); gl.uniform1f(u('t'), still ? 0 : now);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
   });
 }
+pier().catch(e => console.error('pier', e));

@@ -15,7 +15,7 @@
 <meta name="description" content="A dark roguelike card game about sacrifice, dice and bad odds. In development for Windows.">
 <meta name="theme-color" content="#08070a">
 <link rel="icon" href="a/icon.png">
-<link rel="stylesheet" href="style.css?5">
+<link rel="stylesheet" href="style.css?6">
 </head>
 <body>
 <nav>
@@ -24,6 +24,7 @@
   <a href="#cards">Cards</a>
   <a href="#die">Fate die</a>
   <a href="#follow">Follow</a>
+  <a href="#wait" class="waitlink" hidden>Count me in</a>
   <button id="sound" type="button" aria-pressed="false">Music off</button>
 </nav>
 <main>
@@ -32,7 +33,7 @@
   <div class="stage">
     <canvas id="sea" role="img" aria-label="The KARAVORA title screen: a ship on a black sea under the moon, tentacles rising, and a red eye beneath the water that follows you."></canvas>
     <h1>KARAVORA</h1>
-    <p class="under">A dark roguelike card game about sacrifice, dice and bad odds.</p>
+    <p class="under">A dark roguelike card game about sacrifice, dice and bad odds. <a href="#wait" class="go waitlink" hidden>Count me in</a></p>
   </div>
 </section>
 
@@ -107,15 +108,20 @@
   </div>
 </section>
 
+<section id="wait" hidden>
+  <canvas id="pier" role="img" aria-label="A dark pier at night. A lantern hangs from a post and lights up when you are counted."></canvas>
+  <div>
+    <h2 id="waithead">Waiting for KARAVORA?</h2>
+    <p id="waitsays" aria-live="polite">Light the lantern and be counted.</p>
+    <button id="count" type="button">Count me in</button>
+    <p class="small">One per person. No name, no email. A scrambled form of your network address is stored, so nobody is counted twice.</p>
+  </div>
+</section>
+
 <footer id="follow">
   <img src="a/icon.png" alt="" width="128" height="128">
   <div>
     <h2>In development for Windows.</h2>
-    <div id="count" hidden>
-      <p id="countsays" aria-live="polite">Waiting to play it?</p>
-      <button type="button" id="countme">Count me in!</button>
-      <p class="fine">One count per person. To keep it that way, a scrambled form of your network address is stored.</p>
-    </div>
     <form id="mail" method="post" target="_blank" hidden>
       <label for="email">Get one email when you can play it.</label>
       <span><input id="email" name="email_address" type="email" autocomplete="email" placeholder="you@example.com" required><button type="submit">Tell me</button></span>
@@ -128,6 +134,6 @@
 </footer>
 
 </main>
-<script type="module" src="main.js?5"></script>
+<script type="module" src="main.js?6"></script>
 </body>
 </html>
